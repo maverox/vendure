@@ -17,6 +17,7 @@ import { defaultEmailHandlers, EmailPlugin, FileBasedTemplateLoader } from '@ven
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import { SentryPlugin } from '@vendure/sentry-plugin';
 import { TelemetryPlugin } from '@vendure/telemetry-plugin';
+import { ConnectorServicePlugin } from '../payments-plugin/src/connector-service';
 import 'dotenv/config';
 import path from 'path';
 import { DataSourceOptions } from 'typeorm';
@@ -101,6 +102,7 @@ export const devConfig: VendureConfig = {
         //     bufferUpdates: true,
         // }),
         DefaultSchedulerPlugin.init({}),
+        ConnectorServicePlugin.init(),
         EmailPlugin.init({
             devMode: true,
             route: 'mailbox',
